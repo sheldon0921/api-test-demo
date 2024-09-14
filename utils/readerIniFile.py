@@ -20,10 +20,7 @@ class ReaderIniFile(object):
 
 
 if __name__ == '__main__':
-    print(ReaderIniFile.value(section="console_sys_info", key="consoleBaseUrl"))
-    print(ReaderIniFile.value(key="shopBaseUrl"))
-    print(ReaderIniFile.value(key="enterpriseId"))
-    print(ReaderIniFile.value(key="enterpriseName"))
-    print(ReaderIniFile.value(key="enterpriseHash"))
-    # print(Config.value(key=""))
+    print(ReaderIniFile.value(section="console_cyy_info", key="consoleUrl"))
+
+
 
