@@ -15,25 +15,25 @@ class Login():
         """
         logger = Logger.Logger()
         # 从配置文件读取
-        host = ReaderIniFile.value(section="console_cyy_info", key="host")
+        consoleUrl = ReaderIniFile.value(section="console_cyy_info", key="consoleUrl")
         username = ReaderIniFile.value(section="console_cyy_info", key="username")
         password = ReaderIniFile.value(section="console_cyy_info", key="password")
 
         # 登录接口参数拼接
         data = { "username": username,"password": password}
-        loginURL = '{0}/policy-api/api/login'.format(host)
+        loginURL = '{0}/policy-api/api/login'.format(consoleUrl)
         logger.info('console login url: {0}'.format(loginURL))
         response = requests.post(url=loginURL, json=data)
         logger.info(response.text)
         # 登录成功返回msg
         if response.status_code == 200:
-            return response.json()["msg"]
+            return response.json()["data"]["token"]
         else:
             raise Exception("Login fail!", response.text)
 
 
 
 if __name__ == '__main__':
-    print("header", Login.loginConsole())
+    print( Login.loginConsole())
     # Login.loginConsole()
 
