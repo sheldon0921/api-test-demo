@@ -21,7 +21,7 @@ class Enterprise(object):
         # self.logger.info("url is: {0} ".format(self.consoleUrl))
         self.consoleUrl = ReaderIniFile.value(section="console_cyy_info", key="consoleBaseUrl")
 
-    def queryEnterprise(self):
+    def queryEnterprise(self,):
         """
         查询企业接口
         :param param: 请求接口参数;
