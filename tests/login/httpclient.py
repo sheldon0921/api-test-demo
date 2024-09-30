@@ -1,7 +1,7 @@
 # -*- coding:utf-8 -*-
 
 import requests
-from tests.login.login import Login
+from tests.login.login01 import Login
 from utils.readerIniFile import ReaderIniFile
 from log.log import Logger
 # from log.log import Logger
@@ -38,13 +38,13 @@ class HttpClient(object):
         :param url: 请求接口的URL
         :return: 对应系统的请求Token信息
         """
-        if url.startswith(ReaderIniFile.value(section="console_cyy_info", key="consoleUrl")):
+        if url.startswith(ReaderIniFile.value(section="console_cyy_info", key="consoleBaseUrl")):
             # if side.upper() == "CONSOLE" :
             return self.headerConsole
-        elif url.startswith(ReaderIniFile.value(section="shop_sys_info", key="shopBaseUrl")):
+        elif url.startswith(ReaderIniFile.value(section="shop_cyy_info", key="shopBaseUrl")):
             # elif side.upper() == "SHOP":
             return self.headerShop
-        elif url.startswith(ReaderIniFile.value(section="boss_sys_info", key="consoleBossUrl")):
+        elif url.startswith(ReaderIniFile.value(section="boss_cyy_info", key="consoleBossUrl")):
             return self.headerBoss
         else:
             raise Exception("URL Error , Please Check URL!", url)

@@ -3,7 +3,7 @@ import time, threading
 
 
 class UrlRecord:
-    consoleUrl = ReaderIniFile.value(section="console_cyy_info", key="consoleUrl")
+    consoleUrl = ReaderIniFile.value(section="console_cyy_info", key="consoleBaseUrl")
     lock = threading.RLock()
 
     def writeUrl(self, url, fileName):
