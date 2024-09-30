@@ -18,3 +18,9 @@ class Boss():
             return res.json()
         else:
             raise Exception("enterprise new edit fail!",res.text)
+
+
+
+
+if __name__ == '__main__':
+    Boss().new_edit()

@@ -23,9 +23,9 @@ class HttpClient(object):
         # self.logger = Logger.Logger()
         self.session = requests.Session()
         self.urlRecord = UrlRecord()
-        self.headerShop = Login.loginShop()
+        # self.headerShop = Login.loginShop()
         self.headerConsole = Login.loginConsole()
-        self.headerBoss = Login.loginBoss()
+        # self.headerBoss = Login.loginBoss()
         # if flag is "all":
         #     pass
         # elif flag is "boss":
@@ -38,7 +38,7 @@ class HttpClient(object):
         :param url: 请求接口的URL
         :return: 对应系统的请求Token信息
         """
-        if url.startswith(ReaderIniFile.value(section="console_sys_info", key="consoleBaseUrl")):
+        if url.startswith(ReaderIniFile.value(section="console_cyy_info", key="consoleUrl")):
             # if side.upper() == "CONSOLE" :
             return self.headerConsole
         elif url.startswith(ReaderIniFile.value(section="shop_sys_info", key="shopBaseUrl")):
