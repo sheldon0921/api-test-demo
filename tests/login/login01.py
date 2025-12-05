@@ -15,6 +15,7 @@ class Login():
         """
         logger = Logger.Logger()
         auth_headers = dict()
+
         # 从配置文件读取
         consoleUrl = ReaderIniFile.value(section="console_cyy_info", key="consoleBaseUrl")
         username = ReaderIniFile.value(section="console_cyy_info", key="username")

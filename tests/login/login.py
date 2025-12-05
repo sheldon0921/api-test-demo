@@ -16,13 +16,12 @@ class Login():
         # 从配置文件获取登录小程序的参数,获取Token
         logger = Logger.Logger()
         baseUrl = ReaderIniFile.value(key="shopBaseUrl")
-        enterpriseID = ReaderIniFile.value(key="enterpriseId")
-        enterpriseHash = ReaderIniFile.value(key="enterpriseHash")
-        userId = ReaderIniFile.value(key="userId")
+        phone = ReaderIniFile.value(key="phone")
+        code = ReaderIniFile.value(key="code")
+
         params = {
-            "user_id": userId,
-            "enterprise_id": enterpriseID,
-            "sign": 2121
+            "phone": phone,
+            "code": code
         }
         loginHeader = {
             "enterprise-hash":  enterpriseHash
@@ -96,19 +95,18 @@ class Login():
             raise Exception("Login console fail!", response.text)
 
     @staticmethod
-    def loginNew(enterpriseID):
+    def loginNew():
         """
         登录线上环境小程序
         :param enterpriseID: 企业ID
         :return: 登录成功返回用户信息
         """
-        jumpServerIp = ReaderIniFile.value(key="jumpServerIp")
+        shopBaseUrl = ReaderIniFile.value(key="shopBaseUrl")
+        phone = ReaderIniFile.value(key="phone")
         params = {
-            "enterprise_id": enterpriseID,
-            "size": 1,
-            "sign": 2121
+            "phone": phone
         }
-        res = requests.get(url="{0}/internal-api/auto-test/get-temp-token".format(jumpServerIp), params=params)
+        res = requests.get(url="{0}/mobile/token/test".format(shopBaseUrl), params=params)
         if res.status_code == 200:
             return res.json()
         else:
@@ -146,8 +144,5 @@ class Login():
 
 
 if __name__ == '__main__':
-    # print("header", Login.loginConsole())
-    # Login.loginConsole()
-    # print(Login.loginNew("134034389742592"))
-    res = Login.loginShop()
-    print(res)
+   token = Login.loginNew()['data']
+   print(token)

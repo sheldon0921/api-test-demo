@@ -9,7 +9,7 @@ class ReaderIniFile(object):
         return os.path.join(os.path.dirname(os.path.dirname(__file__)), fileDir, fileName)
 
     @staticmethod
-    def value(section="shop_sys_info", key=""):
+    def value(section="shop_60_info", key=""):
         if key == "":
             raise Exception("Key is empty!")
         path = ReaderIniFile.getConfigFilePath("config", "enviroment.ini")
@@ -20,7 +20,7 @@ class ReaderIniFile(object):
 
 
 if __name__ == '__main__':
-    print(ReaderIniFile.value(section="console_cyy_info", key="consoleUrl"))
+    print(ReaderIniFile.value(section="shop_60_info", key="phone"))
 
 
 

@@ -2,9 +2,9 @@
 # -*- coding:UTF-8 -*-
 """
 @FileName           :conftest.py
-@Copyright          :Copyright ©2014-2021 创业翼
+@Copyright          :Copyright ©2025 60空间
 @Author             :GourdBoy
-@Date               :2021/12/15 4:44 下午
+@Date               :2025/12/15 4:44 下午
 @ProjectName        :api-automated-testing
 @ApplicationName    :PyCharm
 """

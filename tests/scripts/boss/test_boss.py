@@ -92,3 +92,6 @@ class Test_boss():
         assert res['code'] == 200 and res['message'] == 'success'
         isDelWorkPluginExec = res['data']['is_delete_work_plugin_exec']
         assert not isDelWorkPluginExec
+
+
+
